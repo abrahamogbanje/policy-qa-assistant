@@ -59,7 +59,7 @@ Chat model used: `minimaxai/minimax-m3.1-flash`.
 **Extra held-out questions (`eval/final_extra_results.csv`, 13 questions):**
 5 correct, 7 correct refusals, 1 failure (Q112: model API returned 429 five times, so the service returned HTTP 500).
 
-**Model comparison** (`eval/model_comparison/summary.txt`, official 15 + an earlier set of 9 extra questions):
+**Model comparison** (`eval/model_comparison/summary.txt`, official 15 + the first 9 extra questions; 4 near-miss refusal questions (Q110-Q113) were added afterwards, per the git history):
 - minimax-m3.1-flash: in the comparison run, 10 correct, 3 correct refusals, 2 failures (Q7: HTTP 429 after only 3 retry attempts, an older setting; Q12: reply contained no JSON). `results.csv` above is the later final run.
 - nemotron-3.5-bolt-e4b: fastest, but gave wrong answers (e.g. Q11 said 70,000 is above the 80,000 limit; its heuristic grade of "correct" was wrong).
 - mistral-large-4-1t-a52b: failed almost everything with read timeouts and HTTP 400 in my tests.
@@ -74,6 +74,11 @@ That run had 7 expected refusals (3 official + 4 extra) but 6 floor refusals, so
 Not measured: the top scores of the answerable questions were not logged, so I have not shown that a gap exists between
 answerable and unanswerable questions. The 0.30 value is therefore unproven margin, not a tuned threshold.
 `python -m scripts.retrieval_check` prints the top score per official question and can be used to check this.
+
+## Retrieval check
+
+`scripts/retrieval_check.py` was run during development; its commit message records 12/12 gold sections in the top 5
+(gold sections are my own reading of the policies). I did not re-run it for this README.
 
 ## Known limitations
 
