@@ -42,6 +42,7 @@ class Assistant:
         deadline = time.monotonic() + TIME_BUDGET
         hits = self.retriever.search(question, TOP_K)
         if not hits or hits[0][1] < MIN_SCORE:  # nothing even loosely relevant
+            log.info("score-floor refusal (top score %.3f), model not called", hits[0][1] if hits else 0.0)
             return {"question": question, "answered": False,
                     "answer": REFUSAL_TEXT, "citations": []}
         chunks = [c for c, _ in hits]

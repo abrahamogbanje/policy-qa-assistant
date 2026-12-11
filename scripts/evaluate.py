@@ -18,6 +18,8 @@ from app.ingest import load_chunks
 from app.validate import normalize
 
 URL = os.environ.get("EVAL_URL", "http://localhost:8000")
+QFILE = os.environ.get("QUESTIONS", "data/test_questions.csv")
+OUT = os.environ.get("OUT_PREFIX", "")  # e.g. "eval/extra_"
 # id -> sections that should be cited, key facts the answer should contain
 # (lower-case, commas removed). Ids missing here should be REFUSED.
 EXPECT = {
@@ -33,6 +35,12 @@ EXPECT = {
     10: (["09_code_of_conduct_gifts_policy#2"], ["declar", "5 working days"]),
     11: (["04_business_travel_policy#4", "05_expense_reimbursement_policy#3"], ["80000", "finance"]),
     12: (["07_learning_and_development_policy#4", "01_annual_leave_policy#6"], ["150000", "daily rate"]),
+    # extra set (data/extra_questions.csv); 105, 106, 107, 109 should be REFUSED
+    101: (["02_sick_leave_policy#1"], ["cannot", "carried over"]),
+    102: (["03_remote_and_hybrid_work_policy#3"], ["25000"]),
+    103: (["06_it_equipment_and_security_policy#4"], ["not"]),
+    104: (["10_working_hours_and_overtime_policy#3"], ["lieu"]),
+    108: (["03_remote_and_hybrid_work_policy#2"], ["10 working days"]),
 }
 
 
@@ -78,7 +86,7 @@ def judge(qid, status, body, source):
 
 def main():
     source = {(c.doc_id, c.section): normalize(c.text) for c in load_chunks("policies")}
-    with open("data/test_questions.csv", encoding="utf-8", newline="") as f:
+    with open(QFILE, encoding="utf-8", newline="") as f:
         questions = [(int(r["id"]), r["question"]) for r in csv.DictReader(f)]
     rows, detail = [], []
     for qid, q in questions:
@@ -101,7 +109,7 @@ def main():
                        "quotes": " | ".join(c["quote"] for c in cits)})
         flag = f"  [check numbers: {' '.join(warns)}]" if warns else ""
         print(f"Q{qid:<2} {outcome:<18} {dt:5.1f}s  {';'.join(pairs)}{flag}")
-    for name, data in (("results.csv", rows), ("results_detail.csv", detail)):
+    for name, data in ((f"{OUT}results.csv", rows), (f"{OUT}results_detail.csv", detail)):
         with open(name, "w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(data[0]))
             w.writeheader()
