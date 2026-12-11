@@ -7,7 +7,7 @@ import time
 import requests
 
 RETRYABLE = {429, 500, 502, 503, 504}
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 5
 
 
 class LLMError(RuntimeError):
@@ -31,7 +31,7 @@ def chat(messages: list[dict], deadline: float) -> str:
                 f"{base}/chat/completions",
                 headers={"Authorization": f"Bearer {key}"},
                 json={"model": model, "messages": messages,
-                      "temperature": 0, "max_tokens": 800},
+                      "temperature": 0, "max_tokens": 1500},
                 timeout=min(30, remaining),
             )
         except (requests.Timeout, requests.ConnectionError) as e:

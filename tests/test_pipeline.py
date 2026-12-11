@@ -131,12 +131,12 @@ class LLMTests(unittest.TestCase):
             self.assertEqual(llm.chat([], self.deadline), "hi")
             self.assertEqual(sl.call_args[0][0], 3.0)
 
-    def test_5xx_gives_up_after_three_attempts(self):
+    def test_5xx_gives_up_after_max_attempts(self):
         with mock.patch("app.llm.time.sleep"), mock.patch(
-                "app.llm.requests.post", side_effect=[resp(503)] * 3) as p:
+                "app.llm.requests.post", side_effect=[resp(503)] * llm.MAX_ATTEMPTS) as p:
             with self.assertRaises(llm.LLMError):
                 llm.chat([], self.deadline)
-            self.assertEqual(p.call_count, 3)
+            self.assertEqual(p.call_count, llm.MAX_ATTEMPTS)
 
     def test_404_and_401_are_never_retried(self):
         for code in (401, 404):
