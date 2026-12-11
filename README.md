@@ -64,6 +64,17 @@ Chat model used: `minimaxai/minimax-m3.1-flash`.
 - nemotron-3.5-bolt-e4b: fastest, but gave wrong answers (e.g. Q11 said 70,000 is above the 80,000 limit; its heuristic grade of "correct" was wrong).
 - mistral-large-4-1t-a52b: failed almost everything with read timeouts and HTTP 400 in my tests.
 
+## Score-floor evidence (MIN_SCORE = 0.30)
+
+Server logs from the model-comparison run (logs are git-ignored, so recorded here) show 6 requests refused by the floor
+without calling the model, with top retrieval scores 0.163, 0.177, 0.197, 0.207, 0.219 and 0.286. The scores were identical
+for all three chat models because retrieval does not depend on the chat model. The highest, 0.286, is only 0.014 below the floor.
+That run had 7 expected refusals (3 official + 4 extra) but 6 floor refusals, so one refusal was decided by the model.
+
+Not measured: the top scores of the answerable questions were not logged, so I have not shown that a gap exists between
+answerable and unanswerable questions. The 0.30 value is therefore unproven margin, not a tuned threshold.
+`python -m scripts.retrieval_check` prints the top score per official question and can be used to check this.
+
 ## Known limitations
 
 - Citation validation proves a quote is real, not that the answer is correct or complete.
