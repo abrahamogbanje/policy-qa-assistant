@@ -26,7 +26,7 @@ def parse_json(raw: str) -> dict:
     if start == -1 or end <= start:
         raise InvalidOutput("reply contained no JSON object")
     try:
-        obj = json.loads(s[start:end + 1])
+        obj = json.loads(s[start:end + 1], strict=False)
     except json.JSONDecodeError as e:
         raise InvalidOutput(f"reply was not valid JSON: {e}")
     if not isinstance(obj, dict):

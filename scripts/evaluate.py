@@ -97,7 +97,8 @@ def main():
                      "answer": body.get("answer", body.get("error", "")),
                      "citations": ";".join(pairs), "outcome": outcome, "notes": problems})
         detail.append({"id": qid, "http": status, "latency_s": f"{dt:.1f}",
-                       "citations_valid": valid, "uncited_numbers": " ".join(warns)})
+                       "citations_valid": valid, "uncited_numbers": " ".join(warns),
+                       "quotes": " | ".join(c["quote"] for c in cits)})
         flag = f"  [check numbers: {' '.join(warns)}]" if warns else ""
         print(f"Q{qid:<2} {outcome:<18} {dt:5.1f}s  {';'.join(pairs)}{flag}")
     for name, data in (("results.csv", rows), ("results_detail.csv", detail)):
