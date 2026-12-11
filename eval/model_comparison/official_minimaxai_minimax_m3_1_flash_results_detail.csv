@@ -1,0 +1,16 @@
+id,http,latency_s,citations_valid,uncited_numbers,quotes
+1,200,16.4,True,,Full-time employees receive **20 working days** of paid annual leave per calendar year after completing probation. | Employees with more than 5 years of continuous service receive **25 working days**. | Part-time employees receive leave in proportion to their contracted hours. | Public holidays are in addition to annual leave.
+2,200,9.5,True,,Up to **5 unused days** may be carried over into the next calendar year. | Carried-over days must be used by **31 March**; any carried-over days not used by then are lost. | Days above the 5-day limit are lost at the end of the year unless the Head of People approves an exception in writing. | Unused sick days cannot be carried over or paid out.
+3,200,12.9,True,,A medical certificate from a registered medical practitioner is required for any absence of **more than 2 consecutive working days**.
+4,200,10.3,True,,**Tuesday and Thursday** are anchor days: all hybrid staff are expected in the office on these days. | Employees in hybrid roles work from the Lagos office at least **2 days per week**. | Other days may be worked from home with the line manager's agreement.
+5,200,11.0,True,,International travel must be requested at least **21 days** before departure. | Late requests may be refused or may need Director approval.
+6,200,4.0,True,,Submit claims in the Spendly expense tool within **30 days** of the expense.
+7,500,9.0,,,
+8,200,12.8,True,,"Each permanent employee has a learning budget of **NGN 400,000 per calendar year** for courses, certifications, conferences and books. | Unused budget does not carry over."
+9,200,6.1,True,,Fathers and partners receive **10 working days** of paternity leave at full pay. | It must be taken within **3 months** of the child's birth or adoption and may be taken in up to two blocks.
+10,200,22.7,True,,"Gifts above NGN 15,000 must be **declared to Compliance within 5 working days** (compliance@kestrelnova.example). Compliance decides whether the gift may be kept, returned or donated. | Cash, vouchers and gift cards must never be accepted, whatever the value."
+11,200,9.6,True,,"Domestic hotels: maximum **NGN 80,000 per night**. | Items **above NGN 50,000**: line manager **and** Finance approval. | All business travel requires line manager approval before booking."
+12,500,28.3,,,
+13,200,0.8,True,,
+14,200,1.0,True,,
+15,200,0.8,True,,

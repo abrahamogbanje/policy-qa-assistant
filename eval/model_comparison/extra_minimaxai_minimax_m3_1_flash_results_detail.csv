@@ -1,0 +1,10 @@
+id,http,latency_s,citations_valid,uncited_numbers,quotes
+101,200,5.3,True,,Unused sick days cannot be carried over or paid out.
+102,200,4.7,True,,"Hybrid employees receive an internet and utilities allowance of **NGN 25,000 per month**, paid with salary."
+103,200,7.1,True,,Personal USB drives and external hard drives must not be connected to company laptops. | Company-issued encrypted drives may be requested from IT.
+104,200,10.7,True,,Employees in **grade 5 and above** are not paid overtime. | They receive **time off in lieu (TOIL)** at a rate of 1 hour off for each hour of approved extra work. | TOIL must be used within **2 months** or it is lost.
+105,200,4.1,True,,
+106,200,1.1,True,,
+107,200,0.8,True,,
+108,200,7.7,True,,"Employees may work fully remotely for up to **2 weeks (10 working days) per calendar year**, for example while visiting family. | This requires line manager approval in PeopleHub at least 5 working days in advance. | Working remotely from outside Nigeria also requires approval from People & Culture for tax and legal reasons."
+109,200,0.9,True,,

@@ -1,0 +1,16 @@
+id,http,latency_s,citations_valid,uncited_numbers,quotes
+1,200,2.8,True,,Full-time employees receive 20 working days of paid annual leave per calendar year after completing probation.
+2,200,3.4,True,,Up to 5 unused days may be carried over into the next calendar year. | Carried-over days must be used by 31 March; any carried-over days not used by then are lost.
+3,200,2.5,True,,A medical certificate from a registered medical practitioner is required for any absence of more than 2 consecutive working days.
+4,200,2.6,True,,Tuesday and Thursday are anchor days: all hybrid staff are expected in the office on these days.
+5,200,2.4,True,,International travel must be requested at least 21 days before departure.
+6,200,2.8,True,,Submit claims in the Spendly expense tool within 30 days of the expense.
+7,200,3.3,True,,"Report a lost or stolen device to IT Support (it-support@kestrelnova.example) **within 24 hours**. | Theft must also be reported to the police, and the report reference shared with IT."
+8,200,2.6,True,,"Each permanent employee has a learning budget of NGN 400,000 per calendar year for courses, certifications, conferences and books."
+9,200,2.4,True,,Fathers and partners receive 10 working days of paternity leave at full pay.
+10,200,2.7,True,,"Gifts above NGN 15,000 must be declared to Compliance within 5 working days (compliance@kestrelnova.example)"
+11,200,3.4,True,,"Domestic hotels: maximum NGN 80,000 per night. | Items above NGN 50,000: line manager and Finance approval."
+12,200,6.1,True,,"If the company pays for a single course or certification costing more than NGN 200,000, and the employee resigns within 12 months of completing it, the employee must repay 50% of the cost. | The amount is deducted from the final salary where possible. | When employment ends, any accrued but unused annual leave for the current year is paid out at the employee's basic daily rate in the final salary."
+13,200,0.9,True,,
+14,200,1.0,True,,
+15,200,0.9,True,,

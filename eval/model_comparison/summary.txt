@@ -1,0 +1,58 @@
+
+## eval/extra_minimaxai_minimax_m3_1_flash_results.csv
+{'correct': 5, 'correct_refusal': 4}  max latency 10.7s
+  Q104 [correct] No. As a grade 6 manager, you are in grade 5 and above, so you are not paid overtime. Instead, your 5 approved extra hours earn 5 hours of time off in lieu, at a rate of 1 hour off for each hour of approved extra work. You must use that time off within 2 month
+  Q105 [correct_refusal] The policy documents do not contain information about this.
+  Q106 [correct_refusal] The policy documents do not contain information about this.
+  Q107 [correct_refusal] The policy documents do not contain information about this.
+  Q108 [correct] No. A whole month exceeds the limit of 2 weeks (10 working days) per calendar year for fully remote work. Working remotely from outside Nigeria also requires approval from People & Culture for tax and legal reasons, and any fully remote period requires line ma
+  Q109 [correct_refusal] The policy documents do not contain information about this.
+
+## eval/extra_mistralai_mistral_large_4_1t_a52b_results.csv
+{'incorrect': 5, 'correct_refusal': 4}  max latency 51.0s
+  Q101 [incorrect] model API error 400: {"message":"Invalid request","type":"Bad Request","code":400}
+  Q102 [incorrect] model API error 400: {"message":"Invalid request","type":"Bad Request","code":400}
+  Q103 [incorrect] model API error 400: {"message":"Invalid request","type":"Bad Request","code":400}
+  Q104 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q105 [correct_refusal] The policy documents do not contain information about this.
+  Q106 [correct_refusal] The policy documents do not contain information about this.
+  Q107 [correct_refusal] The policy documents do not contain information about this.
+  Q108 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q109 [correct_refusal] The policy documents do not contain information about this.
+
+## eval/extra_nvidia_nemotron_3_5_bolt_e4b_results.csv
+{'correct': 3, 'incorrect': 1, 'correct_refusal': 4, 'wrong_refusal': 1}  max latency 2.5s
+  Q104 [incorrect] Employees in grade 5 and above are not paid overtime
+  Q105 [correct_refusal] The policy documents do not contain information about this.
+  Q106 [correct_refusal] The policy documents do not contain information about this.
+  Q107 [correct_refusal] The policy documents do not contain information about this.
+  Q108 [wrong_refusal] The policy documents do not contain information about this.
+  Q109 [correct_refusal] The policy documents do not contain information about this.
+
+## eval/official_minimaxai_minimax_m3_1_flash_results.csv
+{'correct': 10, 'incorrect': 2, 'correct_refusal': 3}  max latency 28.3s
+  Q7 [incorrect] model API error 429; gave up after 3 attempts
+  Q10 [correct] No, you cannot simply keep it. Because the gift is worth NGN 25,000, which is above the NGN 15,000 threshold, it must be declared to Compliance within 5 working days. Compliance decides whether the gift may be kept, returned or donated, so keeping it is not gu
+  Q11 [correct] Yes, NGN 70,000 per night is within the domestic hotel limit of NGN 80,000 per night. Because NGN 70,000 is above NGN 50,000, your claim requires both line manager and Finance approval. In addition, all business travel requires line manager approval before boo
+  Q12 [incorrect] model output failed validation twice: reply contained no JSON object
+
+## eval/official_mistralai_mistral_large_4_1t_a52b_results.csv
+{'incorrect': 12, 'correct_refusal': 3}  max latency 50.6s
+  Q1 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q2 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q3 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q4 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q5 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q6 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q7 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q8 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q9 [incorrect] model API error 400: {"message":"Invalid request","type":"Bad Request","code":400}
+  Q10 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q11 [incorrect] network problem (ReadTimeout); no time left to retry
+  Q12 [incorrect] network problem (ReadTimeout); no time left to retry
+
+## eval/official_nvidia_nemotron_3_5_bolt_e4b_results.csv
+{'correct': 11, 'partially_correct': 1, 'correct_refusal': 3}  max latency 6.1s
+  Q10 [correct] Gifts above NGN 15,000 must be declared to Compliance within 5 working days
+  Q11 [correct] The hotel cost of NGN 70,000 per night is above the maximum limit for domestic hotels which is NGN 80,000 per night. For items above NGN 50,000, both line manager and Finance approval are required.
+  Q12 [partially_correct] The cost of your certification is more than NGN 200,000 because the company paid NGN 300,000 for your certification and the policy states if the company pays for a single course or certification costing more than NGN 200,000, and the employee resigns within 12

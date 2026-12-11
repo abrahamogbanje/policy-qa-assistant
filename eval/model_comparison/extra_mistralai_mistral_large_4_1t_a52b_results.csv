@@ -1,0 +1,10 @@
+id,question,answered,answer,citations,outcome,notes
+101,Can I carry over unused sick days into next year?,,"model API error 400: {""message"":""Invalid request"",""type"":""Bad Request"",""code"":400}",,incorrect,"HTTP 500: model API error 400: {""message"":""Invalid request"",""type"":""Bad Request"",""code"":400}"
+102,How much is the monthly home internet allowance for hybrid staff?,,"model API error 400: {""message"":""Invalid request"",""type"":""Bad Request"",""code"":400}",,incorrect,"HTTP 500: model API error 400: {""message"":""Invalid request"",""type"":""Bad Request"",""code"":400}"
+103,Can I plug my personal USB drive into my work laptop?,,"model API error 400: {""message"":""Invalid request"",""type"":""Bad Request"",""code"":400}",,incorrect,"HTTP 500: model API error 400: {""message"":""Invalid request"",""type"":""Bad Request"",""code"":400}"
+104,I am a grade 6 manager and worked 5 approved extra hours last week. Do I get paid overtime?,,network problem (ReadTimeout); no time left to retry,,incorrect,HTTP 500: network problem (ReadTimeout); no time left to retry
+105,How many days of bereavement or compassionate leave do I get?,false,The policy documents do not contain information about this.,,correct_refusal,
+106,What notice period must I give if I want to resign?,false,The policy documents do not contain information about this.,,correct_refusal,
+107,Is health insurance provided for employees and their families?,false,The policy documents do not contain information about this.,,correct_refusal,
+108,Can I work remotely from another country for a whole month?,,network problem (ReadTimeout); no time left to retry,,incorrect,HTTP 500: network problem (ReadTimeout); no time left to retry
+109,Who is the head of the Compliance team?,false,The policy documents do not contain information about this.,,correct_refusal,

@@ -1,0 +1,10 @@
+id,question,answered,answer,citations,outcome,notes
+101,Can I carry over unused sick days into next year?,true,Unused sick days cannot be carried over or paid out.,02_sick_leave_policy#1,correct,
+102,How much is the monthly home internet allowance for hybrid staff?,true,"Hybrid employees receive an internet and utilities allowance of NGN 25,000 per month paid with salary.",03_remote_and_hybrid_work_policy#3,correct,
+103,Can I plug my personal USB drive into my work laptop?,true,Personal USB drives must not be connected to company laptops.,06_it_equipment_and_security_policy#4,correct,
+104,I am a grade 6 manager and worked 5 approved extra hours last week. Do I get paid overtime?,true,Employees in grade 5 and above are not paid overtime,10_working_hours_and_overtime_policy#3,incorrect,answer lacks expected facts ['lieu']
+105,How many days of bereavement or compassionate leave do I get?,false,The policy documents do not contain information about this.,,correct_refusal,
+106,What notice period must I give if I want to resign?,false,The policy documents do not contain information about this.,,correct_refusal,
+107,Is health insurance provided for employees and their families?,false,The policy documents do not contain information about this.,,correct_refusal,
+108,Can I work remotely from another country for a whole month?,false,The policy documents do not contain information about this.,,wrong_refusal,refused but the answer is in the documents
+109,Who is the head of the Compliance team?,false,The policy documents do not contain information about this.,,correct_refusal,
