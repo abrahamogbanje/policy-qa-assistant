@@ -26,6 +26,15 @@ Environment variables: `NVIDIA_API_KEY` (required, never commit it), `NVIDIA_BAS
 `CHAT_MODEL`, `EMBED_MODEL`, `PORT` (default 8000), `POLICIES_DIR`, `TOP_K` (5), `MIN_SCORE` (0.30).
 Embeddings are cached in `.cache/` (git-ignored); the first start calls the embeddings API.
 
+### Getting an NVIDIA API key
+
+The service calls NVIDIA's hosted OpenAI-compatible API, so it needs a key.
+Create one at https://build.nvidia.com (sign in, open your API keys page),
+then put it in `.env` as `NVIDIA_API_KEY=...`. Never commit it.
+Account verification or model access can vary; if startup returns a 404,
+run `python -m scripts.probe_models` and set `CHAT_MODEL` / `EMBED_MODEL`
+to models your key can call.
+
 ## How it works
 
 1. **Ingest** (`app/ingest.py`): one chunk per `## N. Heading` section, keeping doc id, title, section number.
