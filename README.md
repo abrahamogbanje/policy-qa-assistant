@@ -75,6 +75,10 @@ Not measured: the top scores of the answerable questions were not logged, so I h
 answerable and unanswerable questions. The 0.30 value is therefore unproven margin, not a tuned threshold.
 `python -m scripts.retrieval_check` prints the top score per official question and can be used to check this.
 
+## Write-up
+
+A 2-page write-up covering results, failures, changes made after seeing results, and limitations: [`docs/WRITEUP.md`](docs/WRITEUP.md) ([PDF](docs/Policy-QA-Writeup.pdf)).
+
 ## Retrieval check
 
 `scripts/retrieval_check.py` was run during development; its commit message records 12/12 gold sections in the top 5
