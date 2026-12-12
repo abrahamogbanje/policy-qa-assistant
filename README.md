@@ -42,7 +42,7 @@ Checks that the service is up. Expected reply: `{"status":"ok"}`.
 
 ```bash
 curl -s -X POST localhost:8000/ask -H 'Content-Type: application/json' \
-  -d '{"question":"How much paternity leave do I get?"}'
+  -d '{"question":"How much paternity leave do I get?"}' | python -m json.tool --no-ensure-ascii
 ```
 Sends one question. The reply is JSON with `answered`, `answer` and `citations`.
 (`curl` sends a web request; `-X POST` is the method, `-H` sets the content type,
