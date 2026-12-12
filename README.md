@@ -7,17 +7,29 @@ included in this public repo. See `API_CONTRACT.md` for the exact API.
 
 ## Run it
 
-Needs Python 3.11+ and an NVIDIA API key (OpenAI-compatible endpoint).
+Needs Python 3.11+ and an NVIDIA API key (see "Getting an NVIDIA API key" below).
 
 ```bash
 # Linux / macOS / WSL
 python3 -m venv .venv && source .venv/bin/activate
 # Windows (PowerShell): python -m venv .venv ; .venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
-cp .env.example .env          # then put your key after NVIDIA_API_KEY=
+cp .env.example .env
+```
+
+Now open `.env` in any editor (`nano .env`, `notepad .env` or VS Code) and paste your key
+right after `NVIDIA_API_KEY=` on the same line, with no spaces or quotes. Save, then start the service:
+
+```bash
 python -m app.main            # serves on http://localhost:8000
 ```
 
+Common start-up errors:
+- `NVIDIA_API_KEY is not set`: `.env` is missing, empty, or you are not in the repo folder.
+- `401 Unauthorized ... Invalid JWT`: the key was pasted incorrectly (space, line break or partial) or was revoked. Re-paste it on one line, or create a new key. Also run `unset NVIDIA_API_KEY` if you exported an old one.
+- `404` on a model: your key may not have access to that model. Run `python -m scripts.probe_models`, then set `CHAT_MODEL` and `EMBED_MODEL` in `.env`.
+  
 ```bash
 curl localhost:8000/health
 curl -s -X POST localhost:8000/ask -H 'Content-Type: application/json' \
