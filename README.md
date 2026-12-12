@@ -29,12 +29,27 @@ Common start-up errors:
 - `NVIDIA_API_KEY is not set`: `.env` is missing, empty, or you are not in the repo folder.
 - `401 Unauthorized ... Invalid JWT`: the key was pasted incorrectly (space, line break or partial) or was revoked. Re-paste it on one line, or create a new key. Also run `unset NVIDIA_API_KEY` if you exported an old one.
 - `404` on a model: your key may not have access to that model. Run `python -m scripts.probe_models`, then set `CHAT_MODEL` and `EMBED_MODEL` in `.env`.
-  
+
+## Try it
+
+Leave the service running in the first terminal. Open a **second terminal**
+(in VS Code: Terminal, New Terminal, or the + button), go to the repo folder, and run:
+
 ```bash
 curl localhost:8000/health
+```
+Checks that the service is up. Expected reply: `{"status":"ok"}`.
+
+```bash
 curl -s -X POST localhost:8000/ask -H 'Content-Type: application/json' \
   -d '{"question":"How much paternity leave do I get?"}'
 ```
+Sends one question. The reply is JSON with `answered`, `answer` and `citations`.
+(`curl` sends a web request; `-X POST` is the method, `-H` sets the content type,
+`-d` is the question.) On Windows, run these in WSL or Git Bash.
+
+No terminal needed: open http://localhost:8000/docs in a browser, expand `POST /ask`,
+click "Try it out", and edit the question.
 
 Environment variables: `NVIDIA_API_KEY` (required, never commit it), `NVIDIA_BASE_URL`,
 `CHAT_MODEL`, `EMBED_MODEL`, `PORT` (default 8000), `POLICIES_DIR`, `TOP_K` (5), `MIN_SCORE` (0.30).
