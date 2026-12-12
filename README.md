@@ -10,7 +10,9 @@ included in this public repo. See `API_CONTRACT.md` for the exact API.
 Needs Python 3.11+ and an NVIDIA API key (OpenAI-compatible endpoint).
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+# Linux / macOS / WSL
+python3 -m venv .venv && source .venv/bin/activate
+# Windows (PowerShell): python -m venv .venv ; .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 cp .env.example .env          # then put your key after NVIDIA_API_KEY=
 python -m app.main            # serves on http://localhost:8000
