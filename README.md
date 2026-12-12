@@ -44,7 +44,8 @@ Checks that the service is up. Expected reply: `{"status":"ok"}`.
 curl -s -X POST localhost:8000/ask -H 'Content-Type: application/json' \
   -d '{"question":"How much paternity leave do I get?"}' | python3 -m json.tool --no-ensure-ascii
 ```
-Sends one question. The reply is JSON with `answered`, `answer` and `citations`.
+Sends one question. The reply is JSON with `answered`, `answer` and `citations`. 
+The output is compact JSON and can be formatted with ` | python -m json.tool` added at the end of the command.
 (`curl` sends a web request; `-X POST` is the method, `-H` sets the content type,
 `-d` is the question.) On Windows, run these in WSL or Git Bash.
 
@@ -61,7 +62,7 @@ The service calls NVIDIA's hosted OpenAI-compatible API, so it needs a key.
 Create one at https://build.nvidia.com (sign in, open your API keys page),
 then put it in `.env` as `NVIDIA_API_KEY=...`. Never commit it.
 Account verification or model access can vary; if startup returns a 404,
-run `python -m scripts.probe_models` and set `CHAT_MODEL` / `EMBED_MODEL`
+run `python3 -m scripts.probe_models` and set `CHAT_MODEL` / `EMBED_MODEL`
 to models your key can call.
 
 ## How it works
@@ -77,13 +78,13 @@ Errors: 422 for a missing/empty/too-long question, 500 for provider or validatio
 ## Tests
 
 ```bash
-python -m unittest            # 37 tests, mocked, offline (last run: 37 passed)
+python3 -m unittest            # 37 tests, mocked, offline (last run: 37 passed)
 ```
 These test the logic with the model mocked. They do not prove the live model behaves well.
 
 Live evaluation (needs the server running and a key):
 ```bash
-python -m scripts.evaluate                                                  # official 15 -> results.csv
+python3 -m scripts.evaluate                                                  # official 15 -> results.csv
 QUESTIONS=data/extra_questions.csv OUT_PREFIX=eval/final_extra_ python -m scripts.evaluate
 ```
 `outcome` in the CSV comes from a heuristic (expected facts + sections); I re-read every answered row against the policy text, and the heuristic grade matched my reading.
@@ -111,7 +112,7 @@ That run had 7 expected refusals (3 official + 4 extra) but 6 floor refusals, so
 
 Not measured: the top scores of the answerable questions were not logged, so I have not shown that a gap exists between
 answerable and unanswerable questions. The 0.30 value is therefore unproven margin, not a tuned threshold.
-`python -m scripts.retrieval_check` prints the top score per official question and can be used to check this.
+`python3 -m scripts.retrieval_check` prints the top score per official question and can be used to check this.
 
 ## Write-up
 
