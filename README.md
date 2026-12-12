@@ -39,7 +39,7 @@ Errors: 422 for a missing/empty/too-long question, 500 for provider or validatio
 ## Tests
 
 ```bash
-python -m unittest            # 30 tests, mocked, offline (last run: 30 passed)
+python -m unittest            # 37 tests, mocked, offline (last run: 37 passed)
 ```
 These test the logic with the model mocked. They do not prove the live model behaves well.
 
@@ -80,11 +80,22 @@ answerable and unanswerable questions. The 0.30 value is therefore unproven marg
 `scripts/retrieval_check.py` was run during development; its commit message records 12/12 gold sections in the top 5
 (gold sections are my own reading of the policies). I did not re-run it for this README.
 
+<!-- auto:risks -->
+## Known risks and troubleshooting
+
+- **Latency.** In the committed official run (`eval/final_official_results_detail.csv`) the mean was 10.0 s and the maximum 29.8 s per request, against the contract's 60 s limit. The service stops waiting at 50 s and returns HTTP 500, so a slow or rate-limited moment can fail a request.
+- **Rate limits.** The hosted API can return HTTP 429. Chat and embedding calls retry up to 5 times with backoff (2, 4, 8, 8 s) and honour `Retry-After`; after that the service returns HTTP 500.
+- **Model access differs by account.** Some models the API lists returned 404 for my key. If startup fails with a 404, run `python -m scripts.probe_models` to see which models your key can call, then set `CHAT_MODEL` and `EMBED_MODEL` in `.env`. Defaults: `minimaxai/minimax-m3.1-flash` and `nvidia/nemotron-3.5-embed-1b`.
+- **Python version.** Developed and tested on Python 3.14.4. Python 3.11 to 3.13 untested.
+- **First start.** Embeddings are cached in `.cache/` (git-ignored), so the first start calls the embeddings API for the 48 chunks.
+- **Helper scripts.** `scripts/run_eval_matrix.sh` (model comparison) and `scripts/run_final.sh` (final run) were used to produce the files in `eval/`; run them from the repo root.
+<!-- /auto:risks -->
+
 ## Known limitations
 
 - Citation validation proves a quote is real, not that the answer is correct or complete.
 - I picked the chat model after seeing results on the official questions, so the official score is not a held-out score; the extra questions are the fairer check, and they are small.
-- The embeddings call has no retry logic; only chat calls do.
+- Embedding calls retry rate limits and server errors (5 attempts); a persistent failure still stops startup.
 - Rate limits (429) from the hosted API can still cause an occasional 500 (seen once in the final extra run).
 - Retrieval is embeddings only (no keyword search); chunks are whole sections.
 - Final answers vary slightly between runs even at temperature 0.
