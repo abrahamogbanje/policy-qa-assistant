@@ -6,6 +6,7 @@ import time
 
 import requests
 
+DEFAULT_CHAT_MODEL = "minimaxai/minimax-m3.1-flash"
 RETRYABLE = {429, 500, 502, 503, 504}
 MAX_ATTEMPTS = 5
 
@@ -17,9 +18,10 @@ class LLMError(RuntimeError):
 def chat(messages: list[dict], deadline: float) -> str:
     """deadline is a time.monotonic() value; we never wait or retry past it."""
     base = os.environ.get("NVIDIA_BASE_URL") or "https://integrate.api.nvidia.com/v1"
-    model, key = os.environ.get("CHAT_MODEL"), os.environ.get("NVIDIA_API_KEY")
-    if not model or not key:
-        raise LLMError("CHAT_MODEL or NVIDIA_API_KEY is not set")
+    model = os.environ.get("CHAT_MODEL") or DEFAULT_CHAT_MODEL
+    key = os.environ.get("NVIDIA_API_KEY")
+    if not key:
+        raise LLMError("NVIDIA_API_KEY is not set")
     attempt = 0
     while True:
         remaining = deadline - time.monotonic()

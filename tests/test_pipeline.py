@@ -150,6 +150,12 @@ class LLMTests(unittest.TestCase):
                 "app.llm.requests.post", side_effect=[requests.Timeout(), resp(200, OK)]):
             self.assertEqual(llm.chat([], self.deadline), "hi")
 
+    def test_default_chat_model_is_used_when_env_is_blank(self):
+        with mock.patch.dict(os.environ, {"CHAT_MODEL": ""}), mock.patch(
+                "app.llm.requests.post", return_value=resp(200, OK)) as p:
+            llm.chat([], self.deadline)
+            self.assertEqual(p.call_args.kwargs["json"]["model"], llm.DEFAULT_CHAT_MODEL)
+
     def test_expired_deadline_makes_no_request(self):
         with mock.patch("app.llm.requests.post") as p:
             with self.assertRaises(llm.LLMError):
