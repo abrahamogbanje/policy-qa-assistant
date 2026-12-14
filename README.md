@@ -5,6 +5,10 @@ Every answer carries citations (`doc_id`, `section`, exact `quote`); if the docu
 cover the question, the service refuses. The policy documents are fictional, so they are
 included in this public repo. See `API_CONTRACT.md` for the exact API.
 
+## Demo
+
+[Watch the 2-minute walkthrough](https://drive.google.com/file/d/1i1hez8q-SW40IlO64rRpBxUn-ZOs8_m7/view?usp=drivesdk)
+
 ## Run it
 
 Needs Python 3.11+ and an NVIDIA API key (see "Getting an NVIDIA API key" below).
